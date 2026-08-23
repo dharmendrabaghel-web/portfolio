@@ -87,19 +87,6 @@
   .hero p.lede{font-size:17px;color:var(--muted);max-width:52ch;margin-bottom:30px;}
   .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px;}
   .btn-lg{padding:14px 24px;font-size:14.5px;border-radius:9px;}
-  .avatar {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    overflow: hidden;
-  }
-  
-  .avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
 
   .stat-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-top:22px;}
   .stat{padding-left:18px;border-left:1px solid var(--line);}
@@ -113,12 +100,13 @@
     padding:28px;box-shadow:0 20px 50px -20px rgba(16,42,67,0.18);text-align:center;
   }
   .avatar{
-    width:168px;height:168px;border-radius:50%;margin:0 auto 20px;
+    width:168px;height:168px;border-radius:50%;margin:0 auto 20px;position:relative;
     background:linear-gradient(150deg, var(--navy), var(--navy-2) 60%, var(--accent) 130%);
-    display:flex;align-items:center;justify-content:center;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
     color:#fff;font-family:var(--display);font-size:52px;font-weight:700;
     border:4px solid var(--surface);box-shadow:0 0 0 1px var(--line);
   }
+  .avatar img{position:absolute;inset:0;}
   .hero-photo-card .name{font-family:var(--display);font-size:19px;color:var(--ink);font-weight:700;}
   .hero-photo-card .role{font-size:13px;color:var(--muted);margin-top:4px;margin-bottom:18px;}
   .badge-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
@@ -162,9 +150,20 @@
   }
   .proj-card .pname{font-family:var(--display);font-size:16px;color:var(--ink);font-weight:700;margin-bottom:4px;}
   .proj-card .phost{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-bottom:16px;word-break:break-word;}
+  .proj-card .pdesc{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.55;}
   .proj-card .go{font-size:12.5px;font-weight:600;color:var(--teal);display:inline-flex;align-items:center;gap:5px;}
   @media (max-width:900px){.proj-grid{grid-template-columns:repeat(2,1fr);}}
   @media (max-width:600px){.proj-grid{grid-template-columns:1fr;}}
+
+  .hyva-card{
+    background:linear-gradient(155deg, var(--navy), var(--navy-2));border-radius:18px;
+    padding:36px 36px 32px;color:#fff;
+  }
+  .hyva-top{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+  .hyva-top .proj-icon{background:rgba(255,255,255,0.14);color:#fff;}
+  .hyva-card .pname{color:#fff;font-size:20px;}
+  .hyva-desc{color:#C6D0DC;font-size:14.5px;max-width:70ch;margin-bottom:22px;line-height:1.65;}
+  .hyva-card .chip{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);color:#EAEFF4;}
 
   /* SKILLS */
   .skill-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
@@ -228,7 +227,7 @@
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost" href="mailto:dharmendraweb@gmail.com">Email</a>
-      <a class="btn btn-accent" href="Dharmendra Baghel-Resume.pdf" download>Download Resume</a>
+      <a class="btn btn-accent" href="Dharmendra_Baghel_Resume.pdf" download>Download Resume</a>
     </div>
   </div>
 </header>
@@ -238,16 +237,16 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">Senior Frontend &amp; Magento Developer</div>
+        <div class="eyebrow">Senior Frontend Developer · Magento &amp; Hyvä Specialist</div>
         <h1>Dharmendra Baghel — building storefronts that hold up in <span class="accent-text">production.</span></h1>
-        <p class="lede">14+ years turning Figma and PSD designs into fast, responsive, cross-browser storefronts across Magento&nbsp;2, Hyvä, WordPress, Shopify and Laravel. Based in Ahmedabad, India.</p>
+        <p class="lede">14+ years turning Figma and PSD designs into fast, responsive, cross-browser storefronts across Magento&nbsp;2, Hyvä Theme, WordPress, Shopify and Laravel. Based in Ahmedabad, India.</p>
         <div class="hero-ctas">
-          <a class="btn btn-accent btn-lg" href="Dharmendra_Baghel-Resume.pdf" download>↓ Download Resume (PDF)</a>
+          <a class="btn btn-accent btn-lg" href="Dharmendra_Baghel_Resume.pdf" download>↓ Download Resume (PDF)</a>
           <a class="btn btn-ghost btn-lg" href="mailto:dharmendraweb@gmail.com">Email me</a>
         </div>
         <div class="stat-row">
           <div class="stat"><div class="num">14+</div><div class="lbl">Years experience</div></div>
-          <div class="stat"><div class="num">12</div><div class="lbl">Live storefronts</div></div>
+          <div class="stat"><div class="num">11+</div><div class="lbl">Live storefronts</div></div>
           <div class="stat"><div class="num">3</div><div class="lbl">Companies</div></div>
           <div class="stat"><div class="num">Ahmedabad</div><div class="lbl">Gujarat, India</div></div>
         </div>
@@ -255,8 +254,12 @@
 
       <div class="hero-photo-wrap">
         <div class="hero-photo-card">
-          <div class="avatar">
-            <img src="dharmendrapal (1).jpg" alt="Dharmendra Baghel">
+          <div class="avatar" id="avatarFallback">
+            <img id="heroPhoto" src="photo.jpg" alt="Dharmendra Baghel"
+                 style="width:100%;height:100%;object-fit:cover;border-radius:50%;"
+                 onload="document.getElementById('avatarInitials').style.display='none';"
+                 onerror="this.remove();">
+            <span id="avatarInitials">DB</span>
           </div>
           <div class="name">Dharmendra Baghel</div>
           <div class="role">Senior Frontend &amp; Magento Developer</div>
@@ -267,7 +270,7 @@
             <span class="badge">14+ yrs</span>
           </div>
         </div>
-        <div class="photo-note">Placeholder avatar — swap in a real headshot photo any time.</div>
+        <div class="photo-note">To add your real photo: name the image file <code>photo.jpg</code> and place it in the same folder as this page — it'll replace the initials automatically.</div>
       </div>
     </div>
   </section>
@@ -278,31 +281,35 @@
       <div class="timeline">
         <div class="tl-item current reveal">
           <div class="tl-period">2016 — Present</div>
-          <div class="tl-role">Senior Frontend / Magento Developer</div>
+          <div class="tl-role">Senior Frontend Developer</div>
           <div class="tl-org">Mavenbird Technologies Private Limited</div>
           <ul class="tl-bullets">
-            <li>Magento 2 and Hyvä Theme frontend development, including PHTML templates and Layout XML customization</li>
-            <li>Responsive builds with Tailwind CSS and Bootstrap, from Figma/PSD to production UI</li>
-            <li>Reusable components, performance optimization and cross-browser troubleshooting</li>
-            <li>Frontend work across WordPress, Shopify and Laravel projects alongside Magento</li>
+            <li>Magento 2 and Hyvä Theme frontend development</li>
+            <li>Responsive frontend development using Tailwind CSS and Bootstrap</li>
+            <li>Figma/PSD to responsive UI implementation</li>
+            <li>Magento PHTML templates and Layout XML customization</li>
+            <li>Frontend performance, responsive and cross-browser optimization</li>
+            <li>WordPress, Shopify, PHP and Laravel-based frontend development</li>
           </ul>
         </div>
         <div class="tl-item reveal">
           <div class="tl-period">2014 — 2016</div>
-          <div class="tl-role">Magento / Frontend Developer</div>
+          <div class="tl-role">Frontend / Magento Developer</div>
           <div class="tl-org">Elsner Technologies Pvt. Ltd.</div>
           <ul class="tl-bullets">
             <li>Magento frontend development and theme customization</li>
-            <li>PSD to Magento implementation, HTML5, CSS3, JavaScript and jQuery</li>
-            <li>eCommerce website development and ongoing maintenance</li>
+            <li>Responsive website development using HTML5 and CSS3</li>
+            <li>PSD to Magento implementation</li>
+            <li>eCommerce website development and maintenance</li>
           </ul>
         </div>
         <div class="tl-item reveal">
           <div class="tl-period">2012 — 2014</div>
-          <div class="tl-role">Web / Frontend Developer</div>
+          <div class="tl-role">Web Designer</div>
           <div class="tl-org">Perception System Pvt. Ltd.</div>
           <ul class="tl-bullets">
-            <li>Frontend and responsive web development, PSD to HTML implementation</li>
+            <li>Frontend and responsive web development</li>
+            <li>PSD website and logo design</li>
             <li>Website maintenance and frontend customization</li>
           </ul>
         </div>
@@ -312,8 +319,31 @@
 
   <section id="projects">
     <div class="wrap">
-      <div class="sec-head reveal"><h2>Live projects</h2><div class="sec-tag">12 storefronts</div></div>
+      <div class="sec-head reveal"><h2>Live projects</h2><div class="sec-tag">eCommerce &amp; frontend work</div></div>
       <div class="proj-grid" id="projGrid"></div>
+    </div>
+  </section>
+
+  <section id="hyva">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Hyvä theme development</h2><div class="sec-tag">Featured build</div></div>
+      <div class="hyva-card reveal">
+        <div class="hyva-top">
+          <div class="proj-icon" style="margin-bottom:0;">VT</div>
+          <div>
+            <div class="pname" style="margin-bottom:2px;">Vyra Theme Demo</div>
+            <a class="phost" style="color:var(--teal);" href="https://vyra-theme-demo.mavenbird.in/" target="_blank" rel="noopener noreferrer">vyra-theme-demo.mavenbird.in ↗</a>
+          </div>
+        </div>
+        <p class="hyva-desc">Designed and developed a Magento 2 Hyvä theme demo covering 14 eCommerce industry layouts — built around responsive UI, reusable layouts and category-specific presentation.</p>
+        <div class="chip-list">
+          <span class="chip">Retail</span><span class="chip">Fashion</span><span class="chip">Automotive</span>
+          <span class="chip">Cosmetics</span><span class="chip">Electronics</span><span class="chip">Fitness &amp; Nutrition</span>
+          <span class="chip">Footwear</span><span class="chip">Furniture</span><span class="chip">Grocery</span>
+          <span class="chip">Healthcare</span><span class="chip">Jewelry</span><span class="chip">Organics</span>
+          <span class="chip">Medicine</span><span class="chip">Wine</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -334,7 +364,7 @@
           <div class="chip-list">
             <span class="chip">HTML5</span><span class="chip">CSS3</span>
             <span class="chip">JavaScript</span><span class="chip">jQuery</span>
-            <span class="chip">Tailwind CSS</span><span class="chip">Bootstrap</span>
+            <span class="chip">LESS CSS</span><span class="chip">Tailwind CSS</span><span class="chip">Bootstrap</span>
             <span class="chip">Responsive Design</span>
           </div>
         </div>
@@ -356,30 +386,6 @@
       </div>
     </div>
   </section>
-
-  <section id="education">
-    <div class="wrap">
-      <div class="sec-head reveal"><h2>Education</h2><div class="sec-tag">Background</div></div>
-      <div class="reveal">
-        <div class="edu-row">
-          <div><div class="edu-deg">Post Graduate Diploma in Multimedia (PGDM)</div><div class="edu-school">Jiwaji University, Gwalior</div></div>
-        </div>
-        <div class="edu-row">
-          <div><div class="edu-deg">Bachelor of Commerce (B.Com)</div><div class="edu-school">M.P. Board, Bhopal</div></div>
-          <div class="edu-score">57%</div>
-        </div>
-        <div class="edu-row">
-          <div><div class="edu-deg">Higher Secondary (XII)</div><div class="edu-school">M.P. Board, Bhopal</div></div>
-          <div class="edu-score">64.8%</div>
-        </div>
-        <div class="edu-row">
-          <div><div class="edu-deg">Secondary (X)</div><div class="edu-school">M.P. Board, Bhopal</div></div>
-          <div class="edu-score">48%</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="contact" style="border-bottom:none;">
     <div class="wrap">
       <div class="contact-band reveal">
@@ -391,12 +397,11 @@
         <div class="contact-links">
           <a href="mailto:dharmendraweb@gmail.com"><span>dharmendraweb@gmail.com</span><span class="k">Email</span></a>
           <a href="tel:+918487095791"><span>+91 84870 95791</span><span class="k">Phone</span></a>
-          <a href="Dharmendra_Baghel-Resume.pdf" download><span>Download Resume (PDF)</span><span class="k">Resume</span></a>
+          <a href="Dharmendra_Baghel_Resume.pdf" download><span>Download Resume (PDF)</span><span class="k">Resume</span></a>
         </div>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer>
@@ -415,40 +420,34 @@
   });
 
   const projects = [
-    "https://www.joemerino.com/",
-    "https://www.mavenbird.com/",
-    "https://jazeerapaints.com/",
-    "https://kitchenrestock.com/",
-    "https://members.greendropship.com/",
-    "https://allecon.ca/",
-    "https://www.urbanants.com/",
-    "https://shop.agri-service.de/",
-    "https://www.pinktownusa.com/",
-    "https://americanplantexchange.com/",
-    "https://www.springsoko.co.tz/",
-    "https://vyra-theme-demo.mavenbird.in"
+    { name:"Joe Merino", url:"https://www.joemerino.com/", desc:"Fashion/apparel eCommerce website with responsive, product-focused frontend development." },
+    { name:"MavenBird", url:"https://www.mavenbird.com/", desc:"Technology and eCommerce development company website with responsive UI implementation." },
+    { name:"Jazeera Paints", url:"https://jazeerapaints.com/", desc:"Paints and coatings eCommerce platform with product and category-focused frontend development." },
+    { name:"Kitchen Restock", url:"https://kitchenrestock.com/", desc:"Kitchen products eCommerce website with responsive product catalogue and shopping interface." },
+    { name:"GreenDropShip", url:"https://members.greendropship.com/", desc:"Health and wellness product platform with responsive eCommerce UI." },
+    { name:"Allecon", url:"https://allecon.ca/", desc:"Dental products and equipment eCommerce website with responsive frontend development." },
+    { name:"Urban Ants", url:"https://www.urbanants.com/", desc:"Agricultural products website with product and category presentation." },
+    { name:"Agri-Service", url:"https://shop.agri-service.de/", desc:"Agricultural products/equipment eCommerce store with frontend customization." },
+    { name:"Pink Town USA", url:"https://www.pinktownusa.com/", desc:"Fashion and apparel eCommerce website with responsive shopping experience." },
+    { name:"SpringSoko", url:"https://www.springsoko.co.tz/", desc:"Online marketplace/eCommerce platform with product-focused frontend development." },
+    { name:"American Plant Exchange", url:"https://americanplantexchange.com/", desc:"Plant and agricultural products eCommerce website with product catalogue and category presentation." }
   ];
 
-  function niceName(url){
-    try{
-      const h = new URL(url).hostname.replace('www.','').replace('members.','').replace('shop.','');
-      const base = h.split('.')[0];
-      return base.charAt(0).toUpperCase() + base.slice(1);
-    }catch(e){ return url; }
-  }
   function hostOnly(url){ try{ return new URL(url).hostname.replace('www.',''); }catch(e){ return url; } }
-  function initials(name){ return name.slice(0,2).toUpperCase(); }
+  function initials(name){
+    return name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  }
 
   const grid = document.getElementById('projGrid');
-  projects.forEach((url) => {
-    const name = niceName(url);
+  projects.forEach((p) => {
     const card = document.createElement('a');
-    card.href = url; card.target = '_blank'; card.rel = 'noopener noreferrer';
+    card.href = p.url; card.target = '_blank'; card.rel = 'noopener noreferrer';
     card.className = 'proj-card reveal'; card.style.display = 'block';
     card.innerHTML = `
-      <div class="proj-icon">${initials(name)}</div>
-      <div class="pname">${name}</div>
-      <div class="phost">${hostOnly(url)}</div>
+      <div class="proj-icon">${initials(p.name)}</div>
+      <div class="pname">${p.name}</div>
+      <div class="phost">${hostOnly(p.url)}</div>
+      <div class="pdesc">${p.desc}</div>
       <span class="go">Visit site ↗</span>
     `;
     grid.appendChild(card);
